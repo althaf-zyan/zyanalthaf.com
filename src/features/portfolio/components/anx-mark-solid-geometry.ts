@@ -1,0 +1,18 @@
+export const VIEW_WIDTH = 1088
+export const VIEW_HEIGHT = 256
+
+/** Extrusion direction and depth, in viewBox units. */
+export const DEPTH_X = 26
+export const DEPTH_Y = 26
+export const STEPS = 14
+
+/** How far the face retreats when pressed, as a fraction of the depth. */
+export const PRESS_FRACTION = 0.62
+
+export const GLYPH_PATH =
+  "M0 0h224v32h-224zM0 32h224v32h-224zM128 64h96v32h-96zM96 96h96v32h-96zM32 128h96v32h-96zM0 160h96v32h-96zM0 192h224v32h-224zM0 224h224v32h-224zM288 0h64v32h-64zM448 0h64v32h-64zM288 32h64v32h-64zM448 32h64v32h-64zM288 64h96v32h-96zM416 64h96v32h-96zM320 96h160v32h-160zM352 128h96v32h-96zM352 160h96v32h-96zM352 192h96v32h-96zM352 224h96v32h-96zM640 0h96v32h-96zM608 32h160v32h-160zM576 64h64v32h-64zM736 64h64v32h-64zM576 96h64v32h-64zM736 96h64v32h-64zM576 128h224v32h-224zM576 160h224v32h-224zM576 192h64v32h-64zM736 192h64v32h-64zM576 224h64v32h-64zM736 224h64v32h-64zM864 0h96v32h-96zM1024 0h64v32h-64zM864 32h96v32h-96zM1024 32h64v32h-64zM864 64h128v32h-128zM1024 64h64v32h-64zM864 96h64v32h-64zM960 96h32v32h-32zM1024 96h64v32h-64zM864 128h64v32h-64zM960 128h32v32h-32zM1024 128h64v32h-64zM864 160h64v32h-64zM960 160h128v32h-128zM864 192h64v32h-64zM992 192h96v32h-96zM864 224h64v32h-64zM992 224h96v32h-96z"
+
+/** Offset fractions from the face (0) back to the full depth (1). */
+export function getLayers() {
+  return Array.from({ length: STEPS + 1 }, (_, i) => 1 - i / STEPS)
+}
