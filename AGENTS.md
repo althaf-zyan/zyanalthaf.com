@@ -53,6 +53,8 @@ npx cf auth login         # when the deploy says the Cloudflare login expired
 
 Always deploy with `NEXT_PUBLIC_APP_URL=https://zyanalthaf.com`; without it the sitemap, canonicals and OG images point at localhost.
 
+Pushing to `main` on GitHub (althaf-zyan/zyanalthaf.com) deploys automatically through Cloudflare Workers Builds, which sets both `NEXT_PUBLIC_*` build variables. Manual deploys are only needed when Builds is down.
+
 ## Cloudflare notes
 
 - Pages are pre-rendered and served from the static-assets cache. Route handlers (sitemap, rss, llms.txt, `*.md`, `/og/simple`, `/vcard`) run on the Worker, which has no file system: read bundled files with `fs.readFileSync(fileURLToPath(new URL("./rel", import.meta.url)))`, which vinext inlines at build time.
