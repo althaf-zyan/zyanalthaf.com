@@ -1,4 +1,4 @@
-# zyan
+# zyanalthaf.com
 
 Personal site of Muhammed Althaf, digital marketer in Bahrain: portfolio, blog, now page and bookmarks.
 
